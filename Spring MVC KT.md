@@ -630,31 +630,15 @@ public class MyWebApplication {
 
 ### 📖 Detailed Articles & Tutorials
 - [Spring MVC Complete Tutorial](https://www.baeldung.com/spring-mvc-tutorial)
-- [Spring MVC Architecture Deep Dive](https://www.journaldev.com/2433/spring-mvc-example-tutorial)
 - [Building REST APIs with Spring MVC](https://spring.io/guides/gs/rest-service/)
 
 ### 🛠️ Advanced Topics to Explore Next
 - [Spring Security Integration](https://spring.io/guides/gs/securing-web/)
 - [Data Validation with Bean Validation](https://www.baeldung.com/spring-boot-bean-validation)
 - [Testing Spring MVC Controllers](https://www.baeldung.com/integration-testing-in-spring)
-- [Spring MVC Performance Optimization](https://www.baeldung.com/spring-mvc-async)
 
 ### 🎯 Practice Projects
 - [Building a REST API with Spring Boot](https://spring.io/guides/tutorials/rest/)
 - [Thymeleaf + Spring MVC Tutorial](https://spring.io/guides/gs/serving-web-content/)
 
 ---
-
-## Q&A Session Topics
-
-Prepare for these common questions:
-1. **Difference between @Controller and @RestController?**
-2. **How does Spring MVC handle request mapping conflicts?**
-3. **When to use @PathVariable vs @RequestParam?**
-4. **How to handle file uploads in Spring MVC?**
-5. **Best practices for exception handling?**
-6. **How to implement custom interceptors?**
-
----
-
-*This concludes our Spring MVC fundamentals session. For hands-on practice, start with creating simple controllers and gradually move to REST APIs!*

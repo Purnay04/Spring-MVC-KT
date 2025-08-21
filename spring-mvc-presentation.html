@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring MVC Knowledge Transfer Session</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/monokai.min.css">
+    <style>
+        .reveal .slides section {
+            text-align: left;
+        }
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-align: center;
+        }
+        .reveal .progress {
+            color: #2a76dd;
+        }
+        .reveal .controls {
+            color: #2a76dd;
+        }
+        .small-text {
+            font-size: 0.7em;
+        }
+        .very-small-text {
+            font-size: 0.6em;
+        }
+        .key-point {
+            background: #e8f4fd;
+            padding: 10px;
+            border-left: 4px solid #2a76dd;
+            margin: 20px 0;
+        }
+        .architecture-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Custom image placeholder styling */
+        .custom-image-placeholder {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .custom-image-placeholder p {
+            margin: 0;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Enhanced Code Fullscreen Styles - FIXED POSITIONING */
+        .code-container {
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .code-maximize {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #2a76dd;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 11px;
+            z-index: 1000;
+            border-radius: 4px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+
+        .code-maximize:hover {
+            background: #1a5bb8;
+            transform: scale(1.05);
+        }
+
+        .code-maximize:active {
+            transform: scale(0.95);
+        }
+
+        /* FIXED: Fullscreen Code Styles with proper positioning from top-left */
+        .code-fullscreen-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999 !important;
+            background: #1e1e1e !important;
+            overflow: auto !important;
+            padding: 30px !important;
+            box-sizing: border-box !important;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', 'Ubuntu Mono', monospace !important;
+        }
+
+        .code-fullscreen-overlay pre {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            width: 100% !important;
+            max-width: none !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+
+        .code-fullscreen-overlay code {
+            font-size: 18px !important;
+            line-height: 1.6 !important;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            color: #f8f8f2 !important;
+            background: transparent !important;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            font-weight: 400 !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        /* Fullscreen Close Button - FIXED positioning */
+        .code-fullscreen-close {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            background: #ff5555 !important;
+            color: white !important;
+            border: none !important;
+            padding: 8px 16px !important;
+            cursor: pointer !important;
+            font-size: 14px !important;
+            z-index: 10000 !important;
+            border-radius: 4px !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        }
+
+        .code-fullscreen-close:hover {
+            background: #ff3333 !important;
+        }
+
+        /* Responsive Font Sizes for Different Screen Sizes */
+        @media (max-width: 1400px) {
+            .code-fullscreen-overlay code {
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .code-fullscreen-overlay code {
+                font-size: 15px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .code-fullscreen-overlay code {
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+            }
+            .code-fullscreen-overlay {
+                padding: 15px !important;
+            }
+        }
+
+        /* Enhanced Syntax Highlighting for Fullscreen */
+        .code-fullscreen-overlay .hljs-keyword {
+            color: #ff79c6 !important;
+            font-weight: 500 !important;
+        }
+
+        .code-fullscreen-overlay .hljs-string {
+            color: #f1fa8c !important;
+        }
+
+        .code-fullscreen-overlay .hljs-comment {
+            color: #6272a4 !important;
+            font-style: italic !important;
+        }
+
+        .code-fullscreen-overlay .hljs-number {
+            color: #bd93f9 !important;
+        }
+
+        .code-fullscreen-overlay .hljs-class .hljs-title {
+            color: #8be9fd !important;
+            font-weight: 600 !important;
+        }
+
+        .code-fullscreen-overlay .hljs-function .hljs-title {
+            color: #50fa7b !important;
+            font-weight: 500 !important;
+        }
+
+        /* Fullscreen Instructions Overlay */
+        .fullscreen-instructions {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 10001;
+            animation: fadeInOut 4s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Scroll Indicator for Long Code */
+        .code-fullscreen-overlay::after {
+            content: '';
+            position: fixed;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #50fa7b, transparent);
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Title Slide -->
+            <section>
+                <h1>Spring MVC</h1>
+                <!-- <p>Understanding the Model-View-Controller Pattern in Spring</p> -->
+            </section>
+
+            <!-- Agenda -->
+            <section>
+                <h2>Session Agenda</h2>
+                <ul>
+                    <li>What is Spring MVC?</li>
+                    <li>MVC Architecture Pattern</li>
+                    <li>Core Components Overview</li>
+                    <li>Request Lifecycle</li>
+                    <li>Key Components Deep Dive</li>
+                    <li>Essential Annotations</li>
+                    <li>Code Examples</li>
+                    <li>Setup Instructions</li>
+                    <li>Additional Resources</li>
+                    <li>Q&A Session</li>
+                </ul>
+            </section>
+
+            <!-- What is Spring MVC -->
+            <section>
+                <section>
+                    <h2>What is Spring MVC?</h2>
+                    <p>Spring MVC is a web framework built on the <strong>Model-View-Controller (MVC)</strong> architectural pattern that provides:</p>
+                    <ul>
+                        <li><strong>Loosely coupled architecture</strong> using ready-made components</li>
+                        <li><strong>Separation of concerns</strong> (input logic, business logic, UI logic)</li>
+                        <li><strong>Flexible configuration</strong> via annotations or XML</li>
+                        <li><strong>Integration</strong> with the broader Spring ecosystem</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Key Point to Remember</h3>
+                    <div class="key-point">
+                        <p><strong>Spring MVC handles only the presentation layer</strong> - it's not responsible for business logic, which resides in separate service layers.</p>
+                    </div>
+                </section>
+            </section>
+
+            <!-- MVC Architecture Pattern -->
+            <section>
+                <section>
+                    <h2>MVC Architecture Pattern</h2>
+                    <h3>The Three Components:</h3>
+                </section>
+
+                <section>
+                    <h3>1. Model (M) 📦</h3>
+                    <ul>
+                        <li>Encapsulates application data</li>
+                        <li>Typically Plain Old Java Objects (POJOs)</li>
+                        <li>Passed between Controller and View</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>2. View (V) 🖼️</h3>
+                    <ul>
+                        <li>Responsible for rendering Model data</li>
+                        <li>Generates HTML for web browsers</li>
+                        <li>Can be JSP, Thymeleaf, or JSON/XML for REST</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Controller (C) 🎛️</h3>
+                    <ul>
+                        <li>Handles user requests</li>
+                        <li>Creates appropriate Model</li>
+                        <li>Determines which View to render</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Important Distinction</h3>
+                    <pre><code class="hljs">
+❌ Business Logic ≠ MVC Components
+✅ Business Logic = Service Layer (separate from MVC)
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Core Components Overview -->
+            <section>
+                <h2>Core Components Overview</h2>
+                <table class="small-text">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Purpose</th>
+                            <th>Key Interface/Class</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DispatcherServlet</strong></td>
+                            <td>Front controller - receives all requests</td>
+                            <td><code>DispatcherServlet</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>HandlerMapping</strong></td>
+                            <td>Maps requests to controllers</td>
+                            <td><code>HandlerMapping</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>HandlerAdapter</strong></td>
+                            <td>Invokes controller methods</td>
+                            <td><code>HandlerAdapter</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Controller</strong></td>
+                            <td>Processes requests and returns model/view</td>
+                            <td><code>@Controller</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ViewResolver</strong></td>
+                            <td>Resolves view names to actual views</td>
+                            <td><code>ViewResolver</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>View</strong></td>
+                            <td>Renders the final response</td>
+                            <td><code>View</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Spring MVC Architecture - PLACEHOLDER FOR YOUR IMAGE -->
+            <section>
+                <h2>Spring MVC Architecture</h2>
+                <div class="custom-image-placeholder">
+                    <!-- <p>📸 Add your custom Spring MVC Architecture diagram here</p> -->
+                    <img src="SMA.png" alt="Spring MVC Architecture" style="max-width: 100%; height: auto;"/>
+                </div>
+                <!-- INSTRUCTIONS: Replace the above div with your image tag like this:
+                <img src="SMA.png" alt="Spring MVC Architecture" style="max-width: 100%; height: auto;">
+                -->
+            </section>
+
+            <!-- Request Lifecycle -->
+            <section>
+                <section>
+                    <h2>Request Lifecycle</h2>
+                    <pre class="small-text"><code>
+🌐 HTTP Request
+    ↓
+1️⃣ DispatcherServlet (receives request)
+    ↓
+2️⃣ HandlerMapping (finds controller)
+    ↓
+3️⃣ HandlerExecutionChain (interceptor chain)
+    ↓
+4️⃣ HandlerAdapter (calls controller method)
+    ↓
+5️⃣ Controller (processes request, returns ModelAndView)
+    ↓
+6️⃣ ViewResolver (resolves view name)
+    ↓
+7️⃣ View (renders response)
+    ↓
+🌐 HTTP Response
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>Interceptor Execution Order</h3>
+                    <p><strong>preHandle()</strong> → Controller → <strong>postHandle()</strong> → View Rendering → <strong>afterCompletion()</strong></p>
+                </section>
+            </section>
+
+            <!-- Key Components Deep Dive -->
+            <section>
+                <section>
+                    <h2>Key Components Deep Dive</h2>
+                </section>
+
+                <section>
+                    <h3>1. DispatcherServlet</h3>
+                    <ul>
+                        <li><strong>Role</strong>: Central dispatcher for all HTTP requests</li>
+                        <li><strong>Can have multiple instances</strong> in one application (each with own namespace)</li>
+                        <li><strong>Configuration</strong>: XML or Java-based</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>2. HandlerMapping</h3>
+                    <pre><code class="java small-text">
+// Core method
+HandlerExecutionChain getHandler(HttpServletRequest request) throws Exception;
+                    </code></pre>
+                    <ul>
+                        <li>Maps URLs to specific controllers</li>
+                        <li>Returns <code>HandlerExecutionChain</code> (controller + interceptors)</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>3. Interceptors</h3>
+                    <p>Similar to Servlet Filters but Spring-specific:</p>
+                    <pre class="very-small-text"><code class="java">
+public interface HandlerInterceptor {
+    // Called before controller method
+    boolean preHandle(HttpServletRequest request,
+                     HttpServletResponse response,
+                     Object handler) throws Exception;
+
+    // Called after controller, before view rendering
+    void postHandle(HttpServletRequest request,
+                   HttpServletResponse response,
+                   Object handler,
+                   ModelAndView modelAndView) throws Exception;
+
+    // Called after complete request processing
+    void afterCompletion(HttpServletRequest request,
+                        HttpServletResponse response,
+                        Object handler,
+                        Exception ex) throws Exception;
+}
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Essential Annotations -->
+            <section>
+                <section>
+                    <h2>Essential Annotations</h2>
+                </section>
+
+                <section>
+                    <h3>Core Controller Annotations</h3>
+                    <pre><code class="java">
+@Controller                    // Marks class as MVC controller
+@RestController               // @Controller + @ResponseBody (for REST APIs)
+@RequestMapping("/api")       // Maps URL patterns to methods/classes
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>HTTP Method Specific Mappings</h3>
+                    <pre><code class="java">
+@GetMapping("/users")         // GET requests
+@PostMapping("/users")        // POST requests
+@PutMapping("/users/{id}")    // PUT requests
+@DeleteMapping("/users/{id}") // DELETE requests
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>Parameter Binding</h3>
+                    <pre class="small-text"><code class="java">
+@RequestParam("name") String name     // Query/form parameters: ?name=john
+@PathVariable("id") Long id           // URL path variables: /users/{id}
+@RequestBody User user                // Request body (JSON/XML)
+@RequestHeader("Authorization") String auth // HTTP headers
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>Response Handling</h3>
+                    <pre><code class="java">
+@ResponseBody                 // Return value = response body
+@ResponseStatus(HttpStatus.CREATED) // Set HTTP status code
+@ModelAttribute              // Add data to model
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Code Examples -->
+            <section>
+                <section>
+                    <h2>Code Examples</h2>
+                </section>
+
+                <!-- Basic Controller -->
+                <section>
+                    <h3>1. Basic Controller</h3>
+                    <pre class="very-small-text"><code class="java">
+@Controller
+@RequestMapping("/users")  // Base path for all methods
+public class UserController {
+
+    @Autowired
+    private UserService userService;  // Injected service layer
+
+    // GET /users - List all users
+    @GetMapping
+    public String listUsers(Model model) {
+        List&lt;User&gt; users = userService.findAll();
+        model.addAttribute("users", users);  // Add data to model
+        return "users/list";  // Return view name (users/list.jsp)
+    }
+
+    // GET /users/{id} - Get specific user
+    @GetMapping("/{id}")
+    public String getUser(@PathVariable Long id, Model model) {
+        User user = userService.findById(id);
+        model.addAttribute("user", user);
+        return "users/detail";  // Return view name
+    }
+
+    // POST /users - Create new user
+    @PostMapping
+    public String createUser(@ModelAttribute User user) {
+        userService.save(user);
+        return "redirect:/users";  // Redirect after POST
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- REST Controller -->
+                <section>
+                    <h3>2. REST Controller</h3>
+                    <pre class="very-small-text"><code class="java">
+@RestController  // @Controller + @ResponseBody
+@RequestMapping("/api/users")
+public class UserRestController {
+
+    @Autowired
+    private UserService userService;
+
+    // GET /api/users - Returns JSON array
+    @GetMapping
+    public List&lt;User&gt; getAllUsers() {
+        return userService.findAll();  // Automatically converted to JSON
+    }
+
+    // POST /api/users - Accepts JSON, returns JSON
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)  // Return 201 Created
+    public User createUser(@RequestBody User user) {
+        return userService.save(user);  // Request/response auto-converted
+    }
+
+    // GET /api/users/{id} - Returns single user as JSON
+    @GetMapping("/{id}")
+    public User getUser(@PathVariable Long id) {
+        return userService.findById(id);
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- Configuration -->
+                <section>
+                    <h3>3. Configuration Class</h3>
+                    <pre class="very-small-text"><code class="java">
+@Configuration
+@EnableWebMvc  // Enable Spring MVC
+@ComponentScan(basePackages = "com.example.controller")
+public class WebConfig implements WebMvcConfigurer {
+
+    // Configure view resolver for JSP
+    @Bean
+    public InternalResourceViewResolver viewResolver() {
+        InternalResourceViewResolver resolver = new InternalResourceViewResolver();
+        resolver.setPrefix("/WEB-INF/views/");  // JSP location
+        resolver.setSuffix(".jsp");             // JSP extension
+        return resolver;
+    }
+
+    // Add interceptors
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(new LoggingInterceptor())
+               .addPathPatterns("/users/**");  // Apply to specific paths
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- JSP View -->
+                <section>
+                    <h3>4. JSP View with Model Data</h3>
+                    <p><strong>Controller Method:</strong></p>
+                    <pre class="very-small-text"><code class="java">
+@GetMapping("/profile")
+public String userProfile(@PathVariable Long id, Model model) {
+    User user = userService.findById(id);
+    List&lt;String&gt; hobbies = Arrays.asList("Reading", "Gaming", "Coding");
+
+    model.addAttribute("user", user);           // Add user object
+    model.addAttribute("hobbies", hobbies);     // Add list
+    model.addAttribute("pageTitle", "User Profile"); // Add simple string
+    model.addAttribute("isActive", true);       // Add boolean
+
+    return "user/profile"; // Maps to /WEB-INF/views/user/profile.jsp
+}
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>Corresponding JSP File</h3>
+                    <p><code>/WEB-INF/views/user/profile.jsp</code>:</p>
+                    <pre class="very-small-text"><code class="html">
+&lt;%@ page contentType="text/html;charset=UTF-8" language="java" %&gt;
+&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;${pageTitle}&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;User Profile&lt;/h1&gt;
+
+    &lt;div class="user-info"&gt;
+        &lt;h2&gt;Name: ${user.name}&lt;/h2&gt;           &lt;!-- user.getName() --&gt;
+        &lt;p&gt;Email: ${user.email}&lt;/p&gt;           &lt;!-- user.getEmail() --&gt;
+        &lt;p&gt;Age: ${user.age}&lt;/p&gt;               &lt;!-- user.getAge() --&gt;
+    &lt;/div&gt;
+
+    &lt;c:if test="${isActive}"&gt;
+        &lt;span class="badge"&gt;Active User&lt;/span&gt;
+    &lt;/c:if&gt;
+
+    &lt;h3&gt;Hobbies:&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;c:forEach var="hobby" items="${hobbies}"&gt;
+            &lt;li&gt;${hobby}&lt;/li&gt;
+        &lt;/c:forEach&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                    </code></pre>
+                </section>
+
+                <!-- Custom Interceptor -->
+                <section>
+                    <h3>5. Custom Interceptor Implementation</h3>
+                    <pre class="very-small-text"><code class="java">
+@Component  // Make it a Spring bean
+public class LoggingInterceptor implements HandlerInterceptor {
+
+    private static final Logger logger = LoggerFactory.getLogger(LoggingInterceptor.class);
+
+    @Override
+    public boolean preHandle(HttpServletRequest request,
+                           HttpServletResponse response,
+                           Object handler) throws Exception {
+
+        String requestURI = request.getRequestURI();
+        String method = request.getMethod();
+        String clientIP = request.getRemoteAddr();
+
+        logger.info("=== INCOMING REQUEST ===");
+        logger.info("URI: {} | Method: {} | Client IP: {}", requestURI, method, clientIP);
+        logger.info("User-Agent: {}", request.getHeader("User-Agent"));
+        logger.info("Session ID: {}", request.getSession().getId());
+
+        request.setAttribute("startTime", System.currentTimeMillis());
+        return true;
+    }
+
+    @Override
+    public void postHandle(HttpServletRequest request,
+                          HttpServletResponse response,
+                          Object handler,
+                          ModelAndView modelAndView) throws Exception {
+
+        logger.info("=== CONTROLLER EXECUTED ===");
+
+        if (modelAndView != null) {
+            logger.info("View Name: {}", modelAndView.getViewName());
+            logger.info("Model Attributes: {}", modelAndView.getModel().keySet());
+
+            // Add common attributes to all views
+            modelAndView.addObject("currentTime", new Date());
+            modelAndView.addObject("serverName", request.getServerName());
+        }
+    }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request,
+                              HttpServletResponse response,
+                              Object handler,
+                              Exception ex) throws Exception {
+
+        Long startTime = (Long) request.getAttribute("startTime");
+        long executionTime = System.currentTimeMillis() - startTime;
+
+        logger.info("=== REQUEST COMPLETED ===");
+        logger.info("Status: {} | Execution Time: {} ms", response.getStatus(), executionTime);
+
+        if (ex != null) {
+            logger.error("Exception occurred during request processing: ", ex);
+        }
+
+        logger.info("========================\n");
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- Interceptor Registration -->
+                <section>
+                    <h3>Register the Interceptor</h3>
+                    <pre class="very-small-text"><code class="java">
+@Configuration
+@EnableWebMvc
+public class WebConfig implements WebMvcConfigurer {
+
+    @Autowired
+    private LoggingInterceptor loggingInterceptor;
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(loggingInterceptor)
+                .addPathPatterns("/users/**", "/api/**")    // Apply to specific paths
+                .excludePathPatterns("/public/**", "/static/**"); // Exclude static resources
+
+        // You can add multiple interceptors with different patterns
+        registry.addInterceptor(new SecurityInterceptor())
+                .addPathPatterns("/admin/**")               // Only for admin paths
+                .order(1);                                  // Set execution order
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- Sample Log Output -->
+                <section>
+                    <h3>Sample Log Output</h3>
+                    <pre class="very-small-text"><code class="log">
+2024-01-15 10:30:15 INFO  LoggingInterceptor - === INCOMING REQUEST ===
+2024-01-15 10:30:15 INFO  LoggingInterceptor - URI: /users/123 | Method: GET | Client IP: 127.0.0.1
+2024-01-15 10:30:15 INFO  LoggingInterceptor - User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)...
+2024-01-15 10:30:15 INFO  LoggingInterceptor - Session ID: A1B2C3D4E5F6
+2024-01-15 10:30:15 INFO  LoggingInterceptor - === CONTROLLER EXECUTED ===
+2024-01-15 10:30:15 INFO  LoggingInterceptor - View Name: user/profile
+2024-01-15 10:30:15 INFO  LoggingInterceptor - Model Attributes: [user, hobbies, pageTitle, isActive]
+2024-01-15 10:30:15 INFO  LoggingInterceptor - === REQUEST COMPLETED ===
+2024-01-15 10:30:15 INFO  LoggingInterceptor - Status: 200 | Execution Time: 45 ms
+2024-01-15 10:30:15 INFO  LoggingInterceptor - ========================
+                    </code></pre>
+                </section>
+
+                <!-- File Upload/Download -->
+                <section>
+                    <h3>6. File Upload & Download Handling</h3>
+                    <pre class="very-small-text"><code class="java">
+@RestController
+@RequestMapping("/files")
+public class FileController {
+
+    private static final String UPLOAD_DIR = "uploads/";
+
+    @PostMapping("/upload")
+    public ResponseEntity&lt;?&gt; uploadFile(@RequestParam("file") MultipartFile file) {
+        try {
+            if (file.isEmpty()) {
+                return ResponseEntity.badRequest().body("File is empty");
+            }
+
+            String originalFilename = file.getOriginalFilename();
+            String uniqueFilename = UUID.randomUUID().toString() +
+                originalFilename.substring(originalFilename.lastIndexOf("."));
+
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            Path filePath = uploadPath.resolve(uniqueFilename);
+            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+            Map&lt;String, Object&gt; response = Map.of(
+                "success", true,
+                "filename", uniqueFilename,
+                "originalName", originalFilename,
+                "size", file.getSize(),
+                "downloadUrl", "/files/download/" + uniqueFilename
+            );
+
+            return ResponseEntity.ok(response);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Upload failed: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/download/{filename}")
+    public ResponseEntity&lt;Resource&gt; downloadFile(@PathVariable String filename) {
+        try {
+            Path filePath = Paths.get(UPLOAD_DIR).resolve(filename).normalize();
+            Resource resource = new UrlResource(filePath.toUri());
+
+            if (!resource.exists()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .header(HttpHeaders.CONTENT_DISPOSITION,
+                           "attachment; filename=\"" + resource.getFilename() + "\"")
+                    .body(resource);
+
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+}
+                    </code></pre>
+                </section>
+
+                <!-- Exception Handling -->
+                <section>
+                    <h3>7. Exception Handling</h3>
+                    <pre class="very-small-text"><code class="java">
+@ControllerAdvice  // Global exception handler
+public class GlobalExceptionHandler {
+
+    // Handle specific exception type
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ModelAndView handleUserNotFound(UserNotFoundException ex) {
+        ModelAndView mav = new ModelAndView("error/404");
+        mav.addObject("message", ex.getMessage());
+        return mav;
+    }
+
+    // Handle validation errors for REST
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public Map&lt;String, String&gt; handleValidationErrors(MethodArgumentNotValidException ex) {
+        Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
+        ex.getBindingResult().getFieldErrors().forEach(error -&gt;
+            errors.put(error.getField(), error.getDefaultMessage())
+        );
+        return errors;
+    }
+}
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Setup Instructions -->
+            <section>
+                <section>
+                    <h2>Setup Instructions</h2>
+                </section>
+
+                <section>
+                    <h3>1. Maven Dependencies</h3>
+                    <pre class="small-text"><code class="xml">
+&lt;dependencies&gt;
+    &lt;!-- Spring Boot Starter Web (includes Spring MVC) --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+
+    &lt;!-- For JSP views (optional) --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+
+    &lt;!-- JSP/JSTL support --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.apache.tomcat.embed&lt;/groupId&gt;
+        &lt;artifactId&gt;tomcat-embed-jasper&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>2. Application Properties</h3>
+                    <pre><code class="properties">
+# JSP configuration
+spring.mvc.view.prefix=/WEB-INF/views/
+spring.mvc.view.suffix=.jsp
+
+# Server configuration
+server.port=8080
+server.servlet.context-path=/myapp
+
+# File upload limits
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=20MB
+                    </code></pre>
+                </section>
+
+                <section>
+                    <h3>3. Main Application Class</h3>
+                    <pre><code class="java">
+@SpringBootApplication  // @Configuration + @EnableAutoConfiguration + @ComponentScan
+public class MyWebApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(MyWebApplication.class, args);
+    }
+}
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section>
+                <section>
+                    <h2>Key Takeaways</h2>
+                </section>
+
+                <section>
+                    <h3>✅ Do's</h3>
+                    <ul>
+                        <li>Use <code>@RestController</code> for REST APIs, <code>@Controller</code> for traditional web apps</li>
+                        <li>Separate business logic into <code>@Service</code> classes</li>
+                        <li>Use appropriate HTTP status codes with <code>@ResponseStatus</code></li>
+                        <li>Implement global exception handling with <code>@ControllerAdvice</code></li>
+                        <li>Use path variables for RESTful URLs: <code>/users/{id}</code></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>❌ Don'ts</h3>
+                    <ul>
+                        <li>Don't put business logic in controllers</li>
+                        <li>Don't forget to validate input data</li>
+                        <li>Don't return sensitive data in REST responses</li>
+                        <li>Don't use <code>@RequestMapping</code> when specific mappings are clearer</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>🔄 REST vs Traditional MVC</h3>
+                    <table class="small-text">
+                        <thead>
+                            <tr>
+                                <th>Traditional MVC</th>
+                                <th>REST API</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Returns view names</td>
+                                <td>Returns data objects</td>
+                            </tr>
+                            <tr>
+                                <td>Uses <code>@Controller</code></td>
+                                <td>Uses <code>@RestController</code></td>
+                            </tr>
+                            <tr>
+                                <td>Model + View</td>
+                                <td>JSON/XML response</td>
+                            </tr>
+                            <tr>
+                                <td>Server-side rendering</td>
+                                <td>Client-side rendering</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <!-- Additional Resources -->
+            <section>
+                <section>
+                    <h2>Additional Resources</h2>
+                </section>
+
+                <section>
+                    <h3>📚 Official Documentation</h3>
+                    <ul>
+                        <li><strong>Spring MVC Reference</strong><br/>
+                        docs.spring.io/spring-framework/docs/current/reference/html/web.html</li>
+                        <li><strong>Spring Boot Web Guide</strong><br/>
+                        spring.io/guides/gs/serving-web-content/</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>📖 Detailed Articles & Tutorials</h3>
+                    <ul>
+                        <li><strong>Spring MVC Complete Tutorial</strong><br/>
+                        baeldung.com/spring-mvc-tutorial</li>
+                        <li><strong>Spring MVC Architecture Deep Dive</strong><br/>
+                        journaldev.com/2433/spring-mvc-example-tutorial</li>
+                        <li><strong>Building REST APIs with Spring MVC</strong><br/>
+                        spring.io/guides/gs/rest-service/</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>🛠️ Advanced Topics to Explore Next</h3>
+                    <ul>
+                        <li><strong>Spring Security Integration</strong><br/>
+                        spring.io/guides/gs/securing-web/</li>
+                        <li><strong>Data Validation with Bean Validation</strong><br/>
+                        baeldung.com/spring-boot-bean-validation</li>
+                        <li><strong>Testing Spring MVC Controllers</strong><br/>
+                        baeldung.com/integration-testing-in-spring</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>🎯 Practice Projects</h3>
+                    <ul>
+                        <li><strong>Building a REST API with Spring Boot</strong><br/>
+                        spring.io/guides/tutorials/rest/</li>
+                        <li><strong>Thymeleaf + Spring MVC Tutorial</strong><br/>
+                        spring.io/guides/gs/serving-web-content/</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Thank You -->
+            <section>
+                <h1>Thank You!</h1>
+                <h2>Questions & Discussion</h2>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+        });
+    </script>
+
+    <!-- FIXED: Enhanced Code Fullscreen Functionality -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const codeBlocks = document.querySelectorAll('pre code');
+
+            codeBlocks.forEach(function(codeBlock) {
+                const pre = codeBlock.parentElement;
+                const container = document.createElement('div');
+                container.className = 'code-container';
+
+                pre.parentNode.insertBefore(container, pre);
+                container.appendChild(pre);
+
+                const maxButton = document.createElement('button');
+                maxButton.className = 'code-maximize';
+                maxButton.innerHTML = '⛶ Fullscreen';
+                maxButton.title = 'Click to view code in fullscreen (ESC to exit)';
+
+                let isFullscreen = false;
+                let fullscreenOverlay = null;
+                let instructions = null;
+
+                maxButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    if (!isFullscreen) {
+                        // Create fullscreen overlay that starts from top-left of screen
+                        fullscreenOverlay = document.createElement('div');
+                        fullscreenOverlay.className = 'code-fullscreen-overlay';
+
+                        // Clone the pre element to avoid modifying original
+                        const clonedPre = pre.cloneNode(true);
+                        fullscreenOverlay.appendChild(clonedPre);
+
+                        // Create close button
+                        const closeButton = document.createElement('button');
+                        closeButton.className = 'code-fullscreen-close';
+                        closeButton.innerHTML = '✕ Close';
+                        closeButton.title = 'Exit fullscreen view';
+
+                        fullscreenOverlay.appendChild(closeButton);
+
+                        // Add to body (not to the container)
+                        document.body.appendChild(fullscreenOverlay);
+
+                        // Update original button
+                        maxButton.innerHTML = '⤋ Exit';
+                        maxButton.title = 'Exit fullscreen view';
+                        isFullscreen = true;
+
+                        // Show instructions
+                        instructions = document.createElement('div');
+                        instructions.className = 'fullscreen-instructions';
+                        instructions.innerHTML = 'Press ESC, click Close button, or click Exit to close fullscreen • Use scroll wheel to navigate';
+                        document.body.appendChild(instructions);
+
+                        // Remove instructions after animation
+                        setTimeout(() => {
+                            if (instructions && instructions.parentNode) {
+                                instructions.parentNode.removeChild(instructions);
+                                instructions = null;
+                            }
+                        }, 4000);
+
+                        // Add escape key handler
+                        function exitFullscreen(e) {
+                            if (e.key === 'Escape') {
+                                closeFullscreen();
+                            }
+                        }
+
+                        function closeFullscreen() {
+                            if (fullscreenOverlay && fullscreenOverlay.parentNode) {
+                                fullscreenOverlay.parentNode.removeChild(fullscreenOverlay);
+                            }
+                            maxButton.innerHTML = '⛶ Fullscreen';
+                            maxButton.title = 'Click to view code in fullscreen (ESC to exit)';
+                            isFullscreen = false;
+                            fullscreenOverlay = null;
+                            document.removeEventListener('keydown', exitFullscreen);
+
+                            // Remove instructions if still visible
+                            if (instructions && instructions.parentNode) {
+                                instructions.parentNode.removeChild(instructions);
+                                instructions = null;
+                            }
+                        }
+
+                        document.addEventListener('keydown', exitFullscreen);
+
+                        // Close button click handler
+                        closeButton.addEventListener('click', closeFullscreen);
+
+                    } else {
+                        // Exit fullscreen (this handles the case where user clicks the original button)
+                        if (fullscreenOverlay && fullscreenOverlay.parentNode) {
+                            fullscreenOverlay.parentNode.removeChild(fullscreenOverlay);
+                        }
+                        maxButton.innerHTML = '⛶ Fullscreen';
+                        maxButton.title = 'Click to view code in fullscreen (ESC to exit)';
+                        isFullscreen = false;
+                        fullscreenOverlay = null;
+
+                        // Remove instructions if still visible
+                        if (instructions && instructions.parentNode) {
+                            instructions.parentNode.removeChild(instructions);
+                            instructions = null;
+                        }
+                    }
+                });
+
+                container.appendChild(maxButton);
+            });
+        }, 1000);
+    });
+    </script>
+</body>
+</html>
